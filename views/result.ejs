@@ -1,0 +1,21 @@
+<%- include('partials/head', { title: 'Result' }) %>
+<main class="page">
+  <h1>Result</h1>
+  <% if (election.status === 'closed') { %>
+    <div class="table-scroll">
+      <table class="result-table">
+        <thead>
+          <tr><th scope="col">Candidate</th><th scope="col">Votes</th></tr>
+        </thead>
+        <tbody>
+          <% election.results.forEach(function (row) { %>
+            <tr><th scope="row"><%= row.name %></th><td class="num"><%= row.votes %></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="status" aria-live="polite">Results are available after the election closes.</p>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

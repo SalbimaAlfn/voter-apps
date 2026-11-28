@@ -1,0 +1,24 @@
+<%- include('partials/head', { title: 'Vote' }) %>
+<main class="page">
+  <h1><span class="step">3</span> Vote</h1>
+  <% if (message) { %>
+    <p class="status" aria-live="polite"><%= message %></p>
+  <% } %>
+  <% if (election.candidates.length === 0) { %>
+    <p class="status">No candidates have been added yet.</p>
+  <% } else { %>
+    <form method="post" action="/vote" class="form-block" data-loading="Recording your vote...">
+      <fieldset>
+        <legend>Choose one candidate</legend>
+        <% election.candidates.forEach(function (candidate) { %>
+          <label class="choice">
+            <input type="radio" name="candidate" value="<%= candidate.id %>" required>
+            <span><%= candidate.name %></span>
+          </label>
+        <% }); %>
+      </fieldset>
+      <button type="submit">Record my vote</button>
+    </form>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

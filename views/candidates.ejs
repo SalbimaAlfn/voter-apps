@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: 'Candidates' }) %>
+<main class="page page-wide">
+  <h1><span class="step">2</span> Candidates</h1>
+  <% if (election.candidates.length === 0) { %>
+    <p class="status" aria-live="polite">No candidates have been added yet.</p>
+  <% } else { %>
+    <ul class="candidate-list">
+      <% election.candidates.forEach(function (candidate) { %>
+        <li class="candidate-row">
+          <span class="candidate-name"><%= candidate.name %></span>
+          <span class="candidate-detail"><%= candidate.detail %></span>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

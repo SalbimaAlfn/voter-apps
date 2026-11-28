@@ -1,0 +1,19 @@
+  <footer class="site-footer">
+    <p>Frontend prototype. Election data is not connected yet.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('form[data-loading]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var status = document.createElement('p');
+        status.className = 'status';
+        status.setAttribute('aria-live', 'polite');
+        status.textContent = form.dataset.loading;
+        form.before(status);
+        form.querySelectorAll('button').forEach(function (button) {
+          button.disabled = true;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

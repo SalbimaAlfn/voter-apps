@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: 'Log in' }) %>
+<main class="page">
+  <h1><span class="step">1</span> Log in</h1>
+  <% if (message) { %>
+    <p class="status" aria-live="polite"><%= message %></p>
+  <% } %>
+  <form method="post" action="/login?step=send" class="form-block" data-loading="Sending token...">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button type="submit">Send voting token</button>
+  </form>
+  <% if (sent) { %>
+    <form method="post" action="/login?step=verify" class="form-block">
+      <label for="token">Voting token</label>
+      <input id="token" name="token" type="text" autocomplete="one-time-code" required>
+      <button type="submit">Log in</button>
+    </form>
+  <% } else { %>
+    <p class="hint">After you request a token, enter it here.</p>
+  <% } %>
+</main>
+<%- include('partials/foot') %>
